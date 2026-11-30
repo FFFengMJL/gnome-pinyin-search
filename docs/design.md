@@ -61,6 +61,18 @@ clobber another extension that patched the provider later.
 `AppSearchProvider.getSubsearchResultSet()` calls `this.getInitialResultSet()`,
 so incremental typing automatically goes through the patched path.
 
+The entry point has been unchanged across the supported releases so far. In
+GNOME Shell 51.1, `getInitialResultSet(terms, cancellable)` still returns a
+promise of application IDs and `getSubsearchResultSet()` still delegates to it,
+so the same patch applies without a version branch. That was checked against
+the 51.1 source and then exercised at runtime in an isolated headless Shell
+51.1 instance on Fedora 45 (GJS 1.90.1, session mode `user`): the extension
+reached `ACTIVE`, the wrapper was installed on the prototype, and the
+overview provider returned pinyin results for `shezhi` and `sz`. The same
+behaviour was then confirmed in a desktop Shell 51.1 session on Fedora 45
+(Wayland, GJS 1.90.1), where `shezhi` in the overview lists the matching
+applications.
+
 ## Matching algorithm
 
 ### Normalization
@@ -193,6 +205,10 @@ keep the merge/scoring layer.
   such as Settings, Files, or Calculator.
 - **Private API.** The provider patch is not covered by GNOME's extension API
   stability guarantees. Every GNOME Shell major release needs a smoke test.
+- **Version declarations are load gates.** A `shell-version` entry only lets
+  GNOME Shell load the extension; it is not a test claim. A version may be
+  listed after a source check, but README and release notes must state whether
+  it was runtime-tested.
 - **No phrase disambiguation.** The matcher considers all readings of each
   character, so it can over-match. This is intentional: `zhongqing` should
   find 重庆 even though the primary reading is `chongqing`.

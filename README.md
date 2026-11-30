@@ -1,6 +1,6 @@
 # Pinyin App Search
 
-[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-48--50-blue)](#compatibility)
+[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-48--51-blue)](#compatibility)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/FFFengMJL/gnome-pinyin-search/actions/workflows/ci.yml/badge.svg)](https://github.com/FFFengMJL/gnome-pinyin-search/actions/workflows/ci.yml)
 
@@ -26,8 +26,12 @@ launch behaviour.
 
 ## Compatibility
 
-- GNOME Shell 48, 49, 50.
+- GNOME Shell 48, 49, 50, 51.
 - Tested on GNOME Shell 50.6, Fedora 44, Wayland, GJS 1.88.
+- Tested on GNOME Shell 51.1, Fedora 45, Wayland, GJS 1.90.1: the extension is
+  active after login and pinyin queries (`shezhi`, `sz`) return applications in
+  the overview. The patch surface was also re-checked against the 51.1 source,
+  and the same behaviour was reproduced in an isolated headless 51.1 instance.
 - GNOME 48/49 are expected to work but have not been tested manually.
 
 The extension patches an internal GNOME Shell API. See

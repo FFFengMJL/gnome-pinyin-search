@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `metadata.json` now lists GNOME Shell 51 (Fedora 45), which is required for
+  the extension to load there. The patch surface was re-checked against the
+  GNOME Shell 51.1 source, exercised in an isolated headless Shell 51.1
+  instance, and confirmed in a desktop Shell 51.1 session on Fedora 45
+  (Wayland, GJS 1.90.1): the extension loads, patches
+  `AppSearchProvider.getInitialResultSet()`, and returns pinyin matches.
+
 ## [0.1.0] - 2026-10-26
 
 ### Added

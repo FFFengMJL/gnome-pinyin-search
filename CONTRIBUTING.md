@@ -16,7 +16,7 @@ extension; focused patches and clear bug reports are welcome.
 - `python3` for the table generator and JSON checks.
 - `curl` for regenerating the table.
 - `gnome-extensions` from GNOME Shell for enabling the extension after installation.
-- A GNOME Shell 48–50 session for manual testing.
+- A GNOME Shell 48–51 session for manual testing.
 
 On Fedora:
 
@@ -68,6 +68,9 @@ journalctl --user -b -f | grep pinyin-app-search
 - Add a test case to `test/test-pinyin.js` for every matching rule you change.
 - If you change the table format or generator, regenerate
   `pinyin-table.json` with `make table` and mention it in the pull request.
+- When you add a GNOME Shell version to `metadata.json`, say in the pull
+  request whether it was runtime-tested or only source-checked, and use the
+  same wording in README and CHANGELOG.
 
 ## Code style
 
