@@ -4,6 +4,6 @@
   "description": "Pinyin search for applications in the GNOME Shell overview (full pinyin, initials and mixed input).",
   "shell-version": ["48", "49", "50", "51"],
   "url": "https://github.com/FFFengMJL/gnome-pinyin-search",
-  "version": 1,
-  "version-name": "0.1.0"
+  "version": 2,
+  "version-name": "0.2.0"
 }
