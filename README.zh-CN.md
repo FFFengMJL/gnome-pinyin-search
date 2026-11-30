@@ -25,8 +25,8 @@
 - GNOME Shell 48、49、50、51。
 - 已在 GNOME Shell 50.6 / Fedora 44 / Wayland / GJS 1.88 上测试。
 - 已在 GNOME Shell 51.1 / Fedora 45 / Wayland / GJS 1.90.1 上测试：登录后扩展处于
-  `ACTIVE`，概览中输入 `shezhi`、`sz` 能搜到“设置”等应用。补丁面同时对照 51.1 源码
-  核对，并在隔离的 headless 51.1 实例中复现了相同行为。
+  `ACTIVE`，在概览中输入 `shezhi` 能搜到对应应用。补丁面同时对照 51.1 源码核对，
+  隔离的 headless 51.1 实例还验证了 `sz` 查询与原生英文结果的保留。
 - 48/49 理论上可用，但未手动测试。
 
 本扩展包装了 GNOME Shell 的内部 API，细节和限制见 [设计文档](docs/design.md)。

@@ -29,9 +29,10 @@ launch behaviour.
 - GNOME Shell 48, 49, 50, 51.
 - Tested on GNOME Shell 50.6, Fedora 44, Wayland, GJS 1.88.
 - Tested on GNOME Shell 51.1, Fedora 45, Wayland, GJS 1.90.1: the extension is
-  active after login and pinyin queries (`shezhi`, `sz`) return applications in
-  the overview. The patch surface was also re-checked against the 51.1 source,
-  and the same behaviour was reproduced in an isolated headless 51.1 instance.
+  active after login and typing `shezhi` in the overview lists the matching
+  applications. The patch surface was also re-checked against the 51.1 source,
+  and an isolated headless 51.1 instance additionally returned matches for
+  `sz` and kept native results for a plain Latin query.
 - GNOME 48/49 are expected to work but have not been tested manually.
 
 The extension patches an internal GNOME Shell API. See
